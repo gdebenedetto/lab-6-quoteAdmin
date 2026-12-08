@@ -1,0 +1,29 @@
+<%- include("partials/header.ejs") %>
+
+<h1>Update/Delete Quotes</h1>
+
+<div id="quoteList">
+
+    <% for (let quote of quotes) { %>
+
+        <div class="quoteContainer">
+
+            <p class="quoteText">
+                "<%= quote.quote %>"
+            </p>
+
+            <p class="quoteAuthor">
+                - <%= quote.firstName %> <%= quote.lastName %>
+            </p>
+
+            <a href="/quote/edit?quoteId=<%= quote.quoteId %>">UPDATE</a>
+
+            <a href="/quote/delete?quoteId=<%= quote.quoteId %>">DELETE</a>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+<%- include("partials/footer.ejs") %>

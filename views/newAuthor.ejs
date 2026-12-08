@@ -1,0 +1,39 @@
+<%- include("partials/header.ejs") %>
+<h1>Adding a new Author</h1>
+
+<% if (typeof message != "undefined"){ %>
+    <h3><%= message %></h3>
+<% } %>
+
+
+<form method="POST" action="/author/new">
+    First Name:
+    <input type="text" name="fName" required><br>
+
+    Last Name:
+    <input type="text" name="lName" required><br>
+
+    Date of Birth:
+    <input type="date" name="birthDate"><br>
+
+    Date of Death:
+    <input type="date" name="deathDate"><br>
+
+    Sex:
+    <input type="text" name="sex"><br>
+
+    Profession:
+    <input type="text" name="profession"><br>
+
+    Country:
+    <input type="text" name="country"><br>
+
+    Portrait URL:
+    <input type="text" name="portrait"><br>
+
+    Biography:
+    <textarea name="biography"></textarea><br>
+
+    <button type="submit">Add Author</button>
+</form>
+<%- include("partials/footer.ejs") %>

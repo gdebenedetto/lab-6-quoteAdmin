@@ -1,0 +1,27 @@
+<%- include("partials/header.ejs") %>
+<body>
+
+<h1>Update/Delete Authors</h1>
+
+<div id="authorList">
+
+    <% for (i=0; i < authors.length; i++) { %>
+
+        <div class="authorContainer">
+
+            <p>
+                <%= authors[i].firstName %>
+                <%= authors[i].lastName %>
+            </p>
+
+            <a href="/author/edit?authorId=<%=authors[i].authorId%>">UPDATE</a>
+
+            <a href="/author/delete?authorId=<%=authors[i].authorId%>">DELETE</a>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+<%- include("partials/footer.ejs") %>
