@@ -9,23 +9,21 @@ app.use(express.static('public'));
 //for Express to get values using POST method
 app.use(express.urlencoded({extended:true}));
 
-// Setting up database connection pool
+//setting up database connection pool
 const pool = mysql.createPool({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-
+    host: "ctgplw90pifdso61.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
+    user: "epj1ojtnngafaa57",
+    password: "q24jogfvst6c9asq",
+    database: "kwc9vdb5u4jmiub1",
     connectionLimit: 10,
     waitForConnections: true,
 
     ssl: {
-        rejectUnauthorized: true
+        rejectUnauthorized: false
     }
 });
 
 const conn = await pool.getConnection();
-conn.release();
 
 //routes
 app.get('/', (req, res) => {
